@@ -261,8 +261,6 @@
 
 (require 'agda-input)
 
-(add-hook 'org-mode-hook (lambda () (set-input-method "Agda")))
-(setq default-input-method "Agda")
-
     
-
+(if (equal system-type 'gnu/linux)
+  (load-file "/home/jake/.agda/share/2.8.0/emacs-mode/agda2.el"))
