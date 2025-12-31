@@ -11,6 +11,8 @@
 
 (setq warning-minimum-level :error)
 
+(setq default-frame-alist '((undecorated . t)))
+
 (require 'prettify-utils "~/.emacs.d/prettify-utils.el")
 
 (add-hook 'vterm-mode-hook (lambda () (text-scale-decrease 2)))
@@ -264,3 +266,6 @@
     
 (if (equal system-type 'gnu/linux)
   (load-file "/home/jake/.agda/share/2.8.0/emacs-mode/agda2.el"))
+
+(load-file (let ((coding-system-for-read 'utf-8))
+                (shell-command-to-string "agda --emacs-mode locate")))
